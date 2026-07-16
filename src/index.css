@@ -1,7 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-app: #F1F3F8;
+  --ink: #0F172A;
+  --ink-soft: #171F33;
+  --surface: #FFFFFF;
+  --text-primary: #111827;
+  --text-muted: #6B7280;
+  --border: #E7E9EF;
+
+  --accent-indigo: #4F46E5;
+  --accent-indigo-soft: #EEF0FE;
+  --accent-emerald: #10B981;
+  --accent-emerald-soft: #E9FBF3;
+  --accent-amber: #F59E0B;
+  --accent-amber-soft: #FEF6E7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  @apply bg-gray-100 text-gray-800;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD1DE;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
