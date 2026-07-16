@@ -6,7 +6,7 @@ const today = new Date().toLocaleDateString("en-IN", {
   month: "long",
 });
 
-export default function Header({ onMenuClick }) {
+export default function Header({ onMenuClick, title = "Overview", subtitle }) {
   return (
     <header className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
       <div className="flex items-center gap-3 min-w-0">
@@ -19,9 +19,9 @@ export default function Header({ onMenuClick }) {
         </button>
         <div className="min-w-0">
           <h1 className="font-display text-xl sm:text-2xl font-semibold text-[var(--text-primary)] tracking-tight truncate">
-            Overview
+            {title}
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-muted)] truncate">{today}</p>
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] truncate">{subtitle || today}</p>
         </div>
       </div>
 

@@ -1,16 +1,14 @@
-import { useState } from "react";
-import { FaHome, FaChartBar, FaCog, FaTimes } from "react-icons/fa";
+import { FaHome, FaChartBar, FaCog, FaTimes, FaUsers } from "react-icons/fa";
 import { HiOutlineSquares2X2 } from "react-icons/hi2";
 
 const MENU = [
   { label: "Home", icon: FaHome },
+  { label: "Users", icon: FaUsers },
   { label: "Analytics", icon: FaChartBar },
   { label: "Settings", icon: FaCog },
 ];
 
-export default function Sidebar({ isOpen, onClose }) {
-  const [active, setActive] = useState("Home");
-
+export default function Sidebar({ isOpen, onClose, active, onNavigate }) {
   return (
     <>
       {/* Backdrop (mobile/tablet only) */}
@@ -61,7 +59,7 @@ export default function Sidebar({ isOpen, onClose }) {
                 <li key={label}>
                   <button
                     onClick={() => {
-                      setActive(label);
+                      onNavigate && onNavigate(label);
                       onClose && onClose();
                     }}
                     className={`
